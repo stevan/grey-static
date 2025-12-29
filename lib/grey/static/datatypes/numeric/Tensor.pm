@@ -444,26 +444,33 @@ class Tensor {
         say "rank    : ", $self->rank;
         say "shape   : ", join ', ' => @$shape;
         say "strides : ", join ', ' => @strides;
-        say "to_draw : ", join ', ' => @to_draw;
-        say "stride  : ${stride}";
-        say "step    : ${step}";
+        #say "to_draw : ", join ', ' => @to_draw;
+        if (defined $step) {
+            say "stride  : ${stride}";
+            say "step    : ${step}";
+        }
 
         my @out;
-        for (my $i = 0; $i < scalar @$data; $i += $step ) {
-            push @out => join '' =>
-                (map {
-                    ($i == 0)
-                        ? '╭─'
-                    : (($i + $step) >= scalar @$data)
-                        ? '╰─'
-                    : ($i % $_) == 0
-                        ? '╭─'
-                    : (($i + $step) % $_)
-                        ? '│ '
-                        : '╰─';
-                } @to_draw),
-                '[ '.(join ' ' => map { sprintf('%3s', $_) } $data->@[ $i .. ($i + ($step - 1)) ]).' ]'
-                #' = ('.(join ', ' => $i .. ($i + $stride)).') : step='.$to_draw[-1];
+        if ($self->rank == 1) {
+            @out = '[ '.(join ' ' => map { sprintf('%3s', $_) } @$data).' ]';
+        }
+        else {
+            for (my $i = 0; $i < scalar @$data; $i += $step ) {
+                push @out => join '' =>
+                    (map {
+                        ($i == 0)
+                            ? '╭─'
+                        : (($i + $step) >= scalar @$data)
+                            ? '╰─'
+                        : ($i % $_) == 0
+                            ? '╭─'
+                        : (($i + $step) % $_)
+                            ? '│ '
+                            : '╰─';
+                    } @to_draw),
+                    '[ '.(join ' ' => map { sprintf('%3s', $_) } $data->@[ $i .. ($i + ($step - 1)) ]).' ]'
+                    #' = ('.(join ', ' => $i .. ($i + $stride)).') : step='.$to_draw[-1];
+            }
         }
 
         return join "\n" => @out;
