@@ -9,7 +9,7 @@ use lib "$FindBin::Bin/../../lib";
 
 use grey::static qw[
     functional
-    concurrency
+    concurrency::reactive
     datatypes::numeric
 ];
 

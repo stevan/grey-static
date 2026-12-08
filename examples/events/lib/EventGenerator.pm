@@ -1,7 +1,7 @@
 use v5.42;
 use experimental qw[ class ];
 
-use grey::static qw[ concurrency ];
+use grey::static qw[ concurrency::reactive ];
 
 class EventGenerator {
 
