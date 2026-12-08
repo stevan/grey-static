@@ -1,7 +1,7 @@
 use v5.42;
 use experimental qw[ class ];
 
-use grey::static qw[ functional concurrency datatypes::util ];
+use grey::static qw[ functional concurrency::reactive datatypes::util ];
 
 class EventProcessor {
 

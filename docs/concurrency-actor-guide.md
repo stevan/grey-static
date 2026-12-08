@@ -342,6 +342,5 @@ ActorSystem->new->init(sub ($ctx) {
 
 ## See Also
 
-- `docs/yakt-integration-plan.md` - Full integration plan and API reference
-- `/Users/stevan/Projects/perl/Yakt/` - Original Yakt project
+- [Yakt](https://github.com/stevan/Yakt) - The project the actors come from
 - `t/grey/static/04-concurrency/actor/` - Test files with examples

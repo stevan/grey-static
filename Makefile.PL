@@ -21,11 +21,13 @@ WriteMakefile(
         # Test dependencies
         'Test::More'       => '1.302195',
         'Test::Differences' => '0.71',
+        'Test::Exception'   => '0.43',
     },
 
     TEST_REQUIRES => {
         'Test::More'       => '1.302195',
         'Test::Differences' => '0.71',
+        'Test::Exception'   => '0.43',
     },
 
     META_MERGE => {
@@ -63,11 +65,13 @@ WriteMakefile(
                 requires => {
                     'Test::More'       => '1.302195',
                     'Test::Differences' => '0.71',
+                    'Test::Exception'   => '0.43',
                 },
             },
         },
     },
 
+    test  => { RECURSIVE_TEST_FILES => 1 },
     dist  => { COMPRESS => 'gzip -9f', SUFFIX => 'gz', },
     clean => { FILES => 'grey-static-*' },
 );
